@@ -26,13 +26,14 @@ integration tests.
 
 ---
 
-## 📅 v0.3.0 - PostgreSQL
-**Goal**: Replace JSON storage with a real database.
+## ✅ v0.3.0 - PostgreSQL
 
-- PostgreSQL schema design
-- Repository implementations (replacing JSON repos)
-- Data migration from JSON files
-- TypeORM or Prisma integration
+**Released**: March 18, 2026
+
+PostgreSQL migration replacing JSON storage. TypeORM entities and repositories,
+Docker Compose setup, and database migrations.
+
+[→ Details](v0.3.0-PostgreSQL)
 
 ---
 
