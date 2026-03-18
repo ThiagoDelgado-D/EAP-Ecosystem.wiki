@@ -5,16 +5,16 @@ version history, and contribution guidelines.
 
 ---
 
-## 📚 Pages
+## Pages
 
 - [Roadmap](Roadmap) — versioned plan and upcoming features
 - [v0.1.0 - Foundation](v0.1.0-Foundation) — what was built and key decisions
 - [v0.2.0 - API Foundation](v0.2.0-API-Foundation) — what was built and key decisions
+- [v0.3.0 - PostgreSQL](v0.3.0-PostgreSQL) — what was built and key decisions
 - [Contributing](Contributing) — how this project is managed day to day
-
 ---
 
-## 🔗 External Links
+## External Links
 
 - [README](https://github.com/ThiagoDelgado-D/EAP-Ecosystem#readme) — project overview and getting started
 - [CHANGELOG](https://github.com/ThiagoDelgado-D/EAP-Ecosystem/blob/main/CHANGELOG.md) — full version history
