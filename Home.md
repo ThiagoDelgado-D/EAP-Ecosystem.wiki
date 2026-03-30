@@ -11,6 +11,7 @@ version history, and contribution guidelines.
 - [v0.1.0 - Foundation](v0.1.0-Foundation) — what was built and key decisions
 - [v0.2.0 - API Foundation](v0.2.0-API-Foundation) — what was built and key decisions
 - [v0.3.0 - PostgreSQL](v0.3.0-PostgreSQL) — what was built and key decisions
+- [v0.4.0 - Angular Frontend](v0.4.0-Angular-Frontend) — what was built and key decisions
 - [Contributing](Contributing) — how this project is managed day to day
 ---
 
