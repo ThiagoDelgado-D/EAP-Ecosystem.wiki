@@ -1,10 +1,3 @@
-# EAP-Ecosystem Wiki
-
-Welcome to the EAP-Ecosystem project wiki. Here you'll find the roadmap, 
-version history, and contribution guidelines.
-
----
-
 ## Pages
 
 - [Roadmap](Roadmap) — versioned plan and upcoming features
@@ -12,7 +5,9 @@ version history, and contribution guidelines.
 - [v0.2.0 - API Foundation](v0.2.0-API-Foundation) — what was built and key decisions
 - [v0.3.0 - PostgreSQL](v0.3.0-PostgreSQL) — what was built and key decisions
 - [v0.4.0 - Angular Frontend](v0.4.0-Angular-Frontend) — what was built and key decisions
+- [v0.5.0 - Resource Library Enhanced + Dashboard](v0.5.0-Resource-Library-Enhanced-Dashboard) — what was built and key decisions
 - [Contributing](Contributing) — how this project is managed day to day
+
 ---
 
 ## External Links
