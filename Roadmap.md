@@ -13,7 +13,7 @@ and useful on its own before moving to the next.
 Core architecture and business logic. Domain + Application layers complete
 with comprehensive testing.
 
-[→ Details](v0.1.0-Foundation)
+[→ Details](https://github.com/ThiagoDelgado-D/EAP-Ecosystem/wiki/v0.1.0-Foundation)
 
 ---
 
@@ -24,100 +24,159 @@ with comprehensive testing.
 NestJS REST API with JSON-based storage, global error handling, and
 integration tests.
 
-[→ Details](v0.2.0-API-Foundation)
+[→ Details](https://github.com/ThiagoDelgado-D/EAP-Ecosystem/wiki/v0.2.0-API-Foundation)
 
 ---
 
 ## ✅ v0.3.0 - PostgreSQL
 
-**Released**: March 18, 2026
+**Released**: March 2026
 
-PostgreSQL migration replacing JSON storage. TypeORM entities and repositories,
-Docker Compose setup, and database migrations.
-
-[→ Details](v0.3.0-PostgreSQL)
+Replaced JSON storage with PostgreSQL. TypeORM integration, migrations,
+real repository implementations, and seed data.
 
 ---
 
 ## ✅ v0.4.0 - Angular Frontend
 
-**Released**: March 29, 2026
+**Released**: March 2026
 
-First usable UI. Resource library with grid/list view, filters, dark mode,
-and a guided resource creation wizard with method selector hub.
-
-[→ Details](v0.4.0-Angular-Frontend)
-
----
-
-## 🚧 v0.5.0 - Resource Library Enhanced
-
-**Goal**: Elevate the resource library into a rich, visual experience.
-
-- Resource cards with thumbnails and cover images
-- Advanced filters by content type, mental state and topic
-- ALL / SAVED / RECENT tabs
-- Search bar in resource library
-- Architect's Pulse summary widget
+First usable UI. Angular 21 with Clean Architecture, standalone components,
+Signals, and Tailwind CSS v4. Learning resource CRUD, filters, guided form
+wizard, dark mode, and toast notifications.
 
 ---
 
-## 📅 v0.6.0 - Dashboard & Energy Check
+## ✅ v0.5.0 - Resource Library Enhanced + Dashboard
 
-**Goal**: Daily entry point with energy-based recommendations.
+**Released**: April 2026
 
-- Daily energy check-in (once per day)
-- Ideal Match — recommended resource based on current energy
-- Focus Pulse — weekly efficiency metrics
-- Pending tasks overview
+Resource Library with thumbnail cards, mental state filter, ALL / SAVED /
+RECENT tabs, search bar, and Architect's Pulse widget. Dashboard with shell
+layout, System Check, Ideal Match, Focus Pulse, and Pending Tasks. Backend
+support for `mentalState` and `imageUrl` on `LearningResource`.
+
+[→ Release Notes](https://github.com/ThiagoDelgado-D/EAP-Ecosystem/releases/tag/v0.5.0)
 
 ---
 
-## 📅 v0.7.0 - URL Import
+## ✅ v0.5.1 - User Module Foundation
+
+**Released**: April 2026
+
+Backend-only. Structural setup for the `user` module following Clean
+Architecture. Domain entities, repository contracts, registration use case,
+email verification workflow, and mock infrastructure for testing.
+
+> Not yet wired to the frontend or authentication system.
+
+---
+
+## 📅 v0.6.0 - URL Import
 
 **Goal**: Add resources by pasting a URL.
 
 - Backend metadata scraping endpoint
-- Title, description and type auto-detection
-- Preview before saving
-- Supported sites: YouTube, Medium, Dev.to, GitHub, any Open Graph site
+- Title, description and type auto-detection via Open Graph / oEmbed
+- Preview before saving in the Angular frontend
+- Supported: YouTube, Medium, Dev.to, GitHub, any Open Graph site
 
 ---
 
-## 📅 v0.8.0 - Voice & File Import
+## 📅 v0.7.0 - Voice & File Import
 
 **Goal**: Reduce friction for bulk and voice-driven resource creation.
 
 - Voice capture with transcription and draft review
-- CSV/JSON bulk import with format validation
+- CSV / JSON bulk import with format validation
 - Drag and drop file upload
 
 ---
 
-## 📅 v0.9.0 - User Module
+## 📅 v0.8.0 - Authentication
 
-**Goal**: Multi-user support foundation.
+**Goal**: Secure, frictionless login inspired by Notion's auth flow.
 
-- User domain and application layer
-- User repository (PostgreSQL)
-- Associate resources to users
-- Basic profile management
+### v0.8.1 - Magic Link
+
+- Email input → magic link with one-time code delivered via email
+- Code entry screen → session opened on valid code
+- Backend: `AuthSession` entity, token generation, expiry and validation
+- Frontend: login page (email step + code step), redirect to dashboard on success
+
+### v0.8.2 - OAuth Providers
+
+- Google Sign-In integration
+- Extendable provider pattern for future additions (GitHub, Apple, etc.)
+- Account linking — same email across providers resolves to one user
+
+### v0.8.3 - Multi-Factor Authentication
+
+- TOTP-based MFA (authenticator app)
+- MFA enrollment flow in user settings
+- MFA challenge on login after primary auth succeeds
+- Backup codes generation and storage
+
+### v0.8.4 - Session & Authorization
+
+- JWT access token + refresh token rotation
+- Auth guards and decorators in NestJS
+- Permission-based authorization (no roles for now — single-user focus)
+- Associate learning resources to authenticated user
+- Protected routes in Angular with auth guard
 
 ---
 
-## 📅 v1.0.0 - Authentication & MVP
+## 📅 v0.9.0 - User Profile & Settings
+
+**Goal**: Basic profile management, Notion-style — clean and minimal.
+
+- Profile page: display name, avatar, email (read-only after OAuth)
+- Preferences: default energy level, preferred mental states
+- Account settings: change email, manage connected providers, MFA status
+- Danger zone: delete account and all associated data
+
+---
+
+## 📅 v0.10.0 - Session Tracking
+
+**Goal**: Capture real learning activity to power data-driven features.
+
+- `LearningSession` domain entity — `startedAt`, `completedAt`,
+  `durationMinutes`, `resourceId`, `userId`
+- Session start / complete use cases and repository
+- `GET /users/:id/stats` — aggregated stats endpoint
+- Wire Focus Pulse widget to real data
+- Wire Architect's Pulse to real stats endpoint
+
+---
+
+## 📅 v0.11.0 - Recommendations Engine
+
+**Goal**: Core value proposition — suggest the right resource at the right moment.
+
+- Recommendation domain and use cases
+- Scoring algorithm considering energy level, mental state, `lastViewed`,
+  session history, and completion rate
+- `GET /recommendations` endpoint with user context
+- Wire Ideal Match card to real recommendation endpoint
+- Feedback loop — mark recommendation as useful / not useful
+
+---
+
+## 📅 v1.0.0 - MVP
 
 **Goal**: Stable, complete, and in daily use.
 
-- JWT strategy with refresh token rotation
-- Auth guards and decorators
-- Role-Based Access Control (RBAC)
-- API documentation (Swagger)
 - End-to-end polished experience
-- CI/CD pipeline
+- API documentation (Swagger / OpenAPI)
+- Docker setup for local development
+- CI/CD pipeline (GitHub Actions)
+- Performance and reliability improvements
+- CHANGELOG finalized
 
 ---
 
-> **Note**: Scope and order may evolve as the product is used and
-> new needs are discovered. Each version is intentionally scoped to
-> deliver one major capability at a time.
+> **Note**: Scope and order may evolve as the product is used and new needs
+> are discovered. Each version is intentionally scoped to deliver one major
+> capability at a time.
