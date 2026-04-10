@@ -72,14 +72,15 @@ email verification workflow, and mock infrastructure for testing.
 
 ---
 
-## 📅 v0.6.0 - URL Import
+## ✅ v0.6.0 - URL Import
 
-**Goal**: Add resources by pasting a URL.
+**Released**: April 9, 2026
 
-- Backend metadata scraping endpoint
-- Title, description and type auto-detection via Open Graph / oEmbed
-- Preview before saving in the Angular frontend
-- Supported: YouTube, Medium, Dev.to, GitHub, any Open Graph site
+Backend metadata extraction via oEmbed + Open Graph + graceful fallback.
+Angular UI with four-state preview flow (idle → loading → error → success).
+Supported: YouTube, Vimeo, GitHub, Medium, Dev.to, any Open Graph site.
+
+→ Details
 
 ---
 
