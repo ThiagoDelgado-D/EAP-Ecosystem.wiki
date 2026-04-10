@@ -80,7 +80,7 @@ Backend metadata extraction via oEmbed + Open Graph + graceful fallback.
 Angular UI with four-state preview flow (idle → loading → error → success).
 Supported: YouTube, Vimeo, GitHub, Medium, Dev.to, any Open Graph site.
 
-→ Details
+[→ Release Notes](https://github.com/ThiagoDelgado-D/EAP-Ecosystem/releases/tag/v0.6.0)
 
 ---
 
