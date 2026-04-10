@@ -74,7 +74,7 @@ email verification workflow, and mock infrastructure for testing.
 
 ## ✅ v0.6.0 - URL Import
 
-**Released**: April 9, 2026
+**Released**: April 10, 2026
 
 Backend metadata extraction via oEmbed + Open Graph + graceful fallback.
 Angular UI with four-state preview flow (idle → loading → error → success).
