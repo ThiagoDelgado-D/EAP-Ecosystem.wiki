@@ -7,6 +7,7 @@
 - [v0.4.0 - Angular Frontend](v0.4.0-Angular-Frontend) — what was built and key decisions
 - [v0.5.0 - Resource Library Enhanced + Dashboard](v0.5.0-Resource-Library-Enhanced-Dashboard) — what was built and key decisions
 - [v0.6.0 - URL Import](v0.6.0-URL-Import) — what was built and key decisions
+- [v0.7.0 - Voice & File Import](v0.7.0-Voice-and-File-Import) — what was built and key decisions
 - [Contributing](Contributing) — how this project is managed day to day
 
 ---
