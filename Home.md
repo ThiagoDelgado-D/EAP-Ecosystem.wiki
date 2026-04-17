@@ -5,16 +5,19 @@
 - [v0.2.0 - API Foundation](v0.2.0-API-Foundation) — what was built and key decisions
 - [v0.3.0 - PostgreSQL](v0.3.0-PostgreSQL) — what was built and key decisions
 - [v0.4.0 - Angular Frontend](v0.4.0-Angular-Frontend) — what was built and key decisions
-- [v0.5.0 - Resource Library Enhanced + Dashboard](v0.5.0-Resource-Library-Enhanced-Dashboard) — what was built and key decisions
+- [v0.5.0 - Resource Library Enhanced + Dashboard](v0.5.0-Resource-Library-Enhanced-Da...) — what was built and key decisions
 - [v0.6.0 - URL Import](v0.6.0-URL-Import) — what was built and key decisions
 - [v0.7.0 - Voice & File Import](v0.7.0-Voice-and-File-Import) — what was built and key decisions
+- [v0.7.1 - Resource Detail View](v0.7.1-Resource-Detail-View) — what was built and key decisions
+- [v0.7.2 - Delete Resource](v0.7.2-Delete-Resource) — what was built and key decisions
+- [v0.7.3 - Edit Resource](v0.7.3-Edit-Resource) — what was built and key decisions
+- [v0.7.4 - Quick Toggles](v0.7.4-Quick-Toggles) — what was built and key decisions
+- [v0.7.5 - Mental State Toggle](v0.7.5-Mental-State-Toggle) — what was built and key decisions
 - [Contributing](Contributing) — how this project is managed day to day
-
----
 
 ## External Links
 
-- [README](https://github.com/ThiagoDelgado-D/EAP-Ecosystem#readme) — project overview and getting started
+- [README](https://github.com/ThiagoDelgado-D/EAP-Ecosystem/blob/main/README.md) — project overview and getting started
 - [CHANGELOG](https://github.com/ThiagoDelgado-D/EAP-Ecosystem/blob/main/CHANGELOG.md) — full version history
 - [ARCHITECTURE.md](https://github.com/ThiagoDelgado-D/EAP-Ecosystem/blob/main/ARCHITECTURE.md) — architectural principles and decisions
 - [ADRs](https://github.com/ThiagoDelgado-D/EAP-Ecosystem/tree/main/docs/adr) — architecture decision records
