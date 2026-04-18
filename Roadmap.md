@@ -4,6 +4,11 @@ This roadmap reflects the current plan for EAP-Ecosystem. The priority is
 delivering a usable product incrementally — each version should be functional
 and useful on its own before moving to the next.
 
+The core philosophy is the **Lego principle**: every significant feature is
+opt-in. The resource library is the always-on foundation; everything else —
+Learning Paths, Knowledge Graph, Pomodoro, Spaced Repetition — can be
+activated or deactivated per user. See ADR-0012.
+
 ---
 
 ## ✅ v0.1.0 - Foundation
@@ -70,8 +75,8 @@ email verification workflow, and mock infrastructure for testing.
 **Released**: April 10, 2026
 
 Backend metadata extraction via oEmbed + Open Graph + graceful fallback.
-Angular UI with four-state preview flow (idle → loading → error → success).
-Supported: YouTube, Vimeo, GitHub, Medium, Dev.to, any Open Graph site.
+Angular UI with four-state preview flow. Supported: YouTube, Vimeo, GitHub,
+Medium, Dev.to, any Open Graph site.
 
 [→ Release Notes](https://github.com/ThiagoDelgado-D/EAP-Ecosystem/releases/tag/v0.6.0)
 
@@ -81,8 +86,7 @@ Supported: YouTube, Vimeo, GitHub, Medium, Dev.to, any Open Graph site.
 **Released**: April 14, 2026
 
 Voice capture via Web Speech API with transcript review and field mapping.
-CSV / JSON bulk import with drag & drop, inline validation per row, per-row
-topic selection, and batch import with progress tracking.
+CSV / JSON bulk import with drag & drop, inline validation, and batch import.
 
 [→ Release Notes](https://github.com/ThiagoDelgado-D/EAP-Ecosystem/releases/tag/v0.7.0) · [→ Details](https://github.com/ThiagoDelgado-D/EAP-Ecosystem/wiki/v0.7.0-Voice-and-File-Import)
 
@@ -91,9 +95,8 @@ topic selection, and batch import with progress tracking.
 ## ✅ v0.7.1 - Resource Detail View
 **Released**: April 15, 2026
 
-Dedicated page at `/resources/:id` showing all resource fields — title, URL,
-image, difficulty, energy, status, duration, mental state, topics, and markdown
-notes. Card navigation from the resource library with recent-resource tracking.
+Dedicated page at `/resources/:id` with all resource fields, hero image,
+markdown notes, and card navigation with recent-resource tracking.
 
 [→ Release Notes](https://github.com/ThiagoDelgado-D/EAP-Ecosystem/releases/tag/v0.7.1) · [→ Details](https://github.com/ThiagoDelgado-D/EAP-Ecosystem/wiki/v0.7.1-Resource-Detail-View)
 
@@ -102,9 +105,8 @@ notes. Card navigation from the resource library with recent-resource tracking.
 ## ✅ v0.7.2 - Delete Resource
 **Released**: April 15, 2026
 
-Delete action wired end-to-end with a confirmation dialog and clean redirect.
-`ConfirmDialogService` introduced as a reusable pattern for future destructive
-actions.
+Delete action with confirmation dialog and clean redirect. `ConfirmDialogService`
+introduced as a reusable pattern for destructive actions.
 
 [→ Release Notes](https://github.com/ThiagoDelgado-D/EAP-Ecosystem/releases/tag/v0.7.2) · [→ Details](https://github.com/ThiagoDelgado-D/EAP-Ecosystem/wiki/v0.7.2-Delete-Resource)
 
@@ -113,9 +115,8 @@ actions.
 ## ✅ v0.7.3 - Edit Resource
 **Released**: April 16, 2026
 
-`EditResourceComponent` at `/resources/:id/edit` — pre-fills all existing
-fields and sends a partial `PATCH` on save. Also ships a `LoggingInterceptor`
-replacing ad-hoc `console.log` calls across the API.
+`EditResourceComponent` with partial PATCH. Also ships `LoggingInterceptor`
+replacing scattered `console.log` calls across the API.
 
 [→ Release Notes](https://github.com/ThiagoDelgado-D/EAP-Ecosystem/releases/tag/v0.7.3) · [→ Details](https://github.com/ThiagoDelgado-D/EAP-Ecosystem/wiki/v0.7.3-Edit-Resource)
 
@@ -124,9 +125,8 @@ replacing ad-hoc `console.log` calls across the API.
 ## ✅ v0.7.4 - Quick Toggles
 **Released**: April 17, 2026
 
-`EnumBadgeComponent` — Notion-style inline dropdown for any enum field.
-Difficulty, energy level, and status are now toggleable directly from the
-resource card in the library view with optimistic UI and rollback on error.
+`EnumBadgeComponent` — Notion-style inline dropdown. Difficulty, energy, and
+status toggleable directly from resource cards with optimistic UI.
 
 [→ Release Notes](https://github.com/ThiagoDelgado-D/EAP-Ecosystem/releases/tag/v0.7.4) · [→ Details](https://github.com/ThiagoDelgado-D/EAP-Ecosystem/wiki/v0.7.4-Quick-Toggles)
 
@@ -135,90 +135,145 @@ resource card in the library view with optimistic UI and rollback on error.
 ## ✅ v0.7.5 - Mental State Toggle
 **Released**: April 17, 2026
 
-`mentalState` wired end-to-end: `toggleMentalState` use case, `PATCH /:id/mental-state`
-endpoint, and interactive labeled badge in the resource detail view.
-`EnumBadgeComponent` extended to support null values with an interactive
-"Set..." placeholder.
+`mentalState` wired end-to-end. `EnumBadgeComponent` extended with null support
+and "Set..." interactive placeholder in the resource detail view.
 
 [→ Release Notes](https://github.com/ThiagoDelgado-D/EAP-Ecosystem/releases/tag/v0.7.5) · [→ Details](https://github.com/ThiagoDelgado-D/EAP-Ecosystem/wiki/v0.7.5-Mental-State-Toggle)
 
 ---
 
-## 🔜 v0.8.0 - Authentication
-**Goal**: Secure, frictionless login inspired by Notion's auth flow.
+## 🔜 v0.8.x - Authentication & Platform Core
 
-### v0.8.1 - Magic Link
-- Email input → magic link with one-time code delivered via email
-- Code entry screen → session opened on valid code
-- Backend: `AuthSession` entity, token generation, expiry and validation
-- Frontend: login page (email step + code step), redirect to dashboard on success
+Follows the same minor-release pattern as v0.7.x — each sub-version delivers
+a self-contained increment.
 
-### v0.8.2 - OAuth Providers
+> Full-stack Docker Compose ships in v0.8.0 for personal daily use.
+> See ADR-0012 (modular system), ADR-0013 (real-time deferred), ADR-0015 (Docker).
+
+### v0.8.0 - Docker + User Entity Foundation
+- Full-stack `docker-compose.yml` (PostgreSQL + NestJS API + nginx/Angular)
+- `User` entity with `featureConfig[]` and `widgetConfig[]` from day one
+- `apps/api/Dockerfile` and `apps/web/Dockerfile` (multi-stage builds)
+- Updated `.env.example` with all required variables documented
+
+### v0.8.1 - Magic Link Authentication
+- `AuthSession` entity — one-time code, expiry, validation
+- `POST /auth/request-link` → sends email with code
+- `POST /auth/verify` → validates code, opens session, returns JWT pair
+- Login page: email step + code entry step
+- Redirect to dashboard on success
+
+### v0.8.2 - OAuth (Google)
 - Google Sign-In integration
-- Extendable provider pattern for future additions (GitHub, Apple, etc.)
 - Account linking — same email across providers resolves to one user
+- Extendable provider pattern for future additions
 
-### v0.8.3 - Multi-Factor Authentication
-- TOTP-based MFA (authenticator app)
-- MFA enrollment flow in user settings
-- MFA challenge on login after primary auth succeeds
-- Backup codes generation and storage
-
-### v0.8.4 - Session & Authorization
+### v0.8.3 - Session & Authorization
 - JWT access token + refresh token rotation
-- Auth guards and decorators in NestJS
-- Permission-based authorization (no roles for now — single-user focus)
-- Associate learning resources to authenticated user
-- Protected routes in Angular with auth guard
+- Auth guards and route protection in NestJS and Angular
+- Learning resources associated to authenticated user
+- `GET /api/v1/preferences/features` and `PATCH` — feature config persistence
+- `GET /api/v1/preferences/widgets` and `PATCH` — widget config persistence
+- `/settings/modules` and `/settings/dashboard` settings pages
 
 ---
 
-## 📅 v0.9.0 - User Profile & Settings
-**Goal**: Basic profile management, Notion-style — clean and minimal.
+## 📅 v0.9.x - Learning Structure & Capture
 
-- Profile page: display name, avatar, email (read-only after OAuth)
-- Preferences: default energy level, preferred mental states
-- Account settings: change email, manage connected providers, MFA status
-- Danger zone: delete account and all associated data
+### v0.9.0 - Learning Paths + Knowledge Graph
+- `LearningPath` domain entity — ordered sequence of resource nodes with
+  phases, milestones, and progress tracking
+- `ResourceRelationship` domain entity — typed directed edges between
+  resources (`PREREQUISITE`, `BUILDS_ON`, `RELATED`, `ALTERNATIVE`)
+- Atlas View — D3.js force-directed graph visualization of the knowledge graph
+- Multiple path views: Linear (sequential), Kanban (Pending → In Progress → Mastered)
+- Granular progress tracking per resource (percentage, not just status)
+- Full-text search via PostgreSQL `tsvector` across titles and notes
+- roadmap.sh import — fetch a public roadmap JSON and generate a draft Learning Path
+- Progressive PWA enhancement begins (`@angular/pwa`, Service Worker, manifest)
+- See ADR-0014 (Knowledge Graph), ADR-0016 (mobile/PWA)
+
+### v0.9.5 - Pomodoro, Sessions & Browser Extension
+- Deep Work screen (Rize-style) — full-screen minimal timer with active
+  resource context, focus level indicator, and flow velocity
+- Every completed Pomodoro automatically creates a `LearningSession`
+  (`resourceId`, `learningPathNodeId`, `startedAt`, `completedAt`, `durationMinutes`)
+- Focus Pulse and Architect's Pulse widgets wired to real session data
+- Streak tracking and total focus hours
+- WebSocket Gateway introduced for cross-device session sync (see ADR-0013)
+- Browser extension — thin client calling the existing `/preview` endpoint;
+  popup for quick-save with topic selection
 
 ---
 
-## 📅 v0.10.0 - Session Tracking
-**Goal**: Capture real learning activity to power data-driven features.
+## 📅 v0.10.x - Intelligence
 
-- `LearningSession` domain entity — `startedAt`, `completedAt`,
-  `durationMinutes`, `resourceId`, `userId`
-- Session start / complete use cases and repository
-- `GET /users/:id/stats` — aggregated stats endpoint
-- Wire Focus Pulse widget to real data
-- Wire Architect's Pulse to real stats endpoint
-
----
-
-## 📅 v0.11.0 - Recommendations Engine
-**Goal**: Core value proposition — suggest the right resource at the right moment.
-
-- Recommendation domain and use cases
-- Scoring algorithm considering energy level, mental state, `lastViewed`,
-  session history, and completion rate
+### v0.10.0 - Spaced Repetition + Recommendations
+- SRS scheduling — rule-based review intervals per resource based on
+  difficulty and time since completion (no ML required initially)
+- Recommendation engine — scoring algorithm using energy level, mental state,
+  `lastViewed`, session history, and path progress
 - `GET /recommendations` endpoint with user context
-- Wire Ideal Match card to real recommendation endpoint
+- Ideal Match widget wired to real recommendation endpoint
 - Feedback loop — mark recommendation as useful / not useful
+
+### v0.10.5 - Ecosystem Integrations & Export
+- Additional roadmap import sources (The Odin Project, AWS Skill Builder)
+- Export: full resource catalog as CSV / JSON / Markdown
+- Shareable Learning Path URLs (public read-only view)
+
+---
+
+## 📅 v0.11.x - User Profile & Settings
+
+- Profile page: display name, avatar, email
+- Preferences: default energy level, preferred mental states
+- Account settings: connected providers, danger zone (delete account)
+- MFA (TOTP-based, authenticator app) — deferred from auth to here
+  as it is rarely used in personal tools and adds setup complexity
+
+---
+
+## 📅 v0.12.0 - Mobile (Capacitor)
+
+- Capacitor build wrapping `apps/web` for iOS and Android
+- Native push notifications for Pomodoro timer (FCM + APNs)
+- Local notifications, haptic feedback, secure token storage
+- Offline support via local SQLite mirror + sync queue
+- Mobile-optimized layouts (bottom tab navigation, 44px touch targets)
+- Note: PWA progressive enhancement from v0.9.x ensures layouts are
+  already mobile-friendly before this version
+- See ADR-0016
+
+---
+
+## 📅 v0.13.0 - Desktop (Tauri)
+
+- Tauri desktop app wrapping `apps/web` (macOS, Windows, Linux)
+- System tray: session status, quick "Start Focus Session" action
+- OS-level Pomodoro notifications at session end
+- Global keyboard shortcut (`Ctrl+Shift+F`) to open the focus window
+- Offline SQLite via `tauri-plugin-sql`
+- Distribution: `.dmg`, `.msi`, `.AppImage` via GitHub Releases
+- See ADR-0017
 
 ---
 
 ## 📅 v1.0.0 - MVP
-**Goal**: Stable, complete, and in daily use.
 
-- End-to-end polished experience
+**Goal**: Stable, complete, and in daily use across all surfaces.
+
 - API documentation (Swagger / OpenAPI)
-- Docker setup for local development
-- CI/CD pipeline (GitHub Actions)
-- Performance and reliability improvements
-- CHANGELOG finalized
+- CI/CD pipeline (GitHub Actions) — test, build, and publish on tag
+- Docker images published to GHCR (`ghcr.io/thiagodelgado-d/eap-*`)
+- `docker-compose.self-hosted.yml` for production self-hosting
+- Performance audit and lighthouse targets met
+- CHANGELOG finalized, contribution guide updated
 
 ---
 
 > **Note**: Scope and order may evolve as the product is used and new needs
 > are discovered. Each version is intentionally scoped to deliver one major
 > capability at a time.
+>
+> Architecture decisions are documented in [ADRs](https://github.com/ThiagoDelgado-D/EAP-Ecosystem/tree/main/docs/adr).
