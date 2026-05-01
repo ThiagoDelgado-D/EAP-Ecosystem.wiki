@@ -156,24 +156,28 @@ a self-contained increment.
 - `apps/api/Dockerfile` and `apps/web/Dockerfile` (multi-stage builds)
 - Updated `.env.example` with all required variables documented
 
-### v0.8.1 - Magic Link Authentication
-- `AuthSession` entity — one-time code, expiry, validation
-- `POST /auth/request-link` → sends email with code
-- `POST /auth/verify` → validates code, opens session, returns JWT pair
-- Login page: email step + code entry step
-- Redirect to dashboard on success
+---
 
-### v0.8.2 - OAuth (Google)
-- Google Sign-In integration
-- Account linking — same email across providers resolves to one user
-- Extendable provider pattern for future additions
+## ✅ v0.8.1 - Magic Link Authentication & Onboarding
+**Released**: May 1, 2026
 
-### v0.8.3 - Session & Authorization
-- JWT access token + refresh token rotation
-- Auth guards and route protection in NestJS and Angular
-- Learning resources associated to authenticated user
-- `GET /api/v1/preferences/features` and `PATCH` — feature config persistence
-- `GET /api/v1/preferences/widgets` and `PATCH` — widget config persistence
+Full authentication loop end-to-end. Magic link sign-in (request + OTP verify),
+JWT access token + httpOnly refresh token cookie, real `authGuard` in Angular.
+Two-step onboarding flow: name input + module activation (`featureConfig` persisted
+to DB and restored on every login). `EnvironmentService` as typed gateway to env vars.
+
+[→ Details](https://github.com/ThiagoDelgado-D/EAP-Ecosystem/wiki/v0.8.1---Authentication-&-Onboarding)
+
+---
+
+## 🔜 v0.8.2 - OAuth (Google)
+Google Sign-In integration. Account linking — same email across providers resolves
+to one user. Extendable provider pattern for future additions.
+
+## 📅 v0.8.3 - User Settings & Resource Association
+- Learning resources associated to the authenticated user (data isolation per user)
+- `GET /api/v1/preferences/features` and `PATCH` — feature config management
+- `GET /api/v1/preferences/widgets` and `PATCH` — widget config management
 - `/settings/modules` and `/settings/dashboard` settings pages
 
 ---
