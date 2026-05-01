@@ -171,8 +171,9 @@ to DB and restored on every login). `EnvironmentService` as typed gateway to env
 ---
 
 ## 🔜 v0.8.2 - OAuth (Google)
-Google Sign-In integration. Account linking — same email across providers resolves
-to one user. Extendable provider pattern for future additions.
+- Google Sign-In integration
+- Account linking — same email across providers resolves to one user
+- Extendable provider pattern for future additions
 
 ## 📅 v0.8.3 - User Settings & Resource Association
 - Learning resources associated to the authenticated user (data isolation per user)
