@@ -142,7 +142,7 @@ and "Set..." interactive placeholder in the resource detail view.
 
 ---
 
-## 🔜 v0.8.x - Authentication & Platform Core
+## ✅ v0.8.0 - Docker + User Entity Foundation
 
 Follows the same minor-release pattern as v0.7.x — each sub-version delivers
 a self-contained increment.
