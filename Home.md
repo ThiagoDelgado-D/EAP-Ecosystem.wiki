@@ -14,6 +14,7 @@
 - [v0.7.4 - Quick Toggles](v0.7.4-Quick-Toggles) — what was built and key decisions
 - [v0.7.5 - Mental State Toggle](v0.7.5-Mental-State-Toggle) — what was built and key decisions
 - [v0.8.1 - Authentication & Onboarding](v0.8.1---Authentication-&-Onboarding) — what was built and key decisions
+- [v0.8.2 - Google OAuth & Email](https://github.com/ThiagoDelgado-D/EAP-Ecosystem/wiki/v0.8.2-Google-OAuth-&-Email) — what was built and key decisions
 - [Contributing](Contributing) — how this project is managed day to day
 
 ## External Links
