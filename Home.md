@@ -15,6 +15,7 @@
 - [v0.7.5 - Mental State Toggle](v0.7.5-Mental-State-Toggle) — what was built and key decisions
 - [v0.8.1 - Authentication & Onboarding](v0.8.1---Authentication-&-Onboarding) — what was built and key decisions
 - [v0.8.2 - Google OAuth & Email](https://github.com/ThiagoDelgado-D/EAP-Ecosystem/wiki/v0.8.2-Google-OAuth-&-Email) — what was built and key decisions
+- [v0.8.3 - User Settings & Preferences — preferences API, session management, SettingsLayout with 9 sections (6 functional, 3 stubs)](https://github.com/ThiagoDelgado-D/EAP-Ecosystem/wiki/v0.8.3-User-Settings-&-Preferences)
 - [Contributing](Contributing) — how this project is managed day to day
 
 ## External Links
