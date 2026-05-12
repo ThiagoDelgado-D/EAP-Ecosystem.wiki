@@ -323,4 +323,4 @@ functionality from the v0.8 cycle. No new bounded contexts.
 > are discovered. Each version is intentionally scoped to deliver one major
 > capability at a time.
 >
-> Architecture decisions are documented in [[ADRs](https://github.com/ThiagoDelgado-D/EAP-Ecosystem/tree/main/docs/adr)](https://github.com/ThiagoDelgado-D/EAP-Ecosystem/tree/main/docs/adr).
+> Architecture decisions are documented in [ADRs](https://github.com/ThiagoDelgado-D/EAP-Ecosystem/tree/main/docs/adr).
