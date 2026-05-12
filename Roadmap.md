@@ -128,6 +128,7 @@ replacing scattered `console.log` calls across the API.
 `EnumBadgeComponent` — Notion-style inline dropdown. Difficulty, energy, and
 status toggleable directly from resource cards with optimistic UI.
 
+
 [→ Release Notes](https://github.com/ThiagoDelgado-D/EAP-Ecosystem/releases/tag/v0.7.4) · [→ Details](https://github.com/ThiagoDelgado-D/EAP-Ecosystem/wiki/v0.7.4-Quick-Toggles)
 
 ---
@@ -150,7 +151,7 @@ a self-contained increment.
 > Full-stack Docker Compose ships in v0.8.0 for personal daily use.
 > See ADR-0012 (modular system), ADR-0013 (real-time deferred), ADR-0015 (Docker).
 
-### v0.8.0 - Docker + User Entity Foundation
+### ✅ v0.8.0 - Docker + User Entity Foundation
 - Full-stack `docker-compose.yml` (PostgreSQL + NestJS API + nginx/Angular)
 - `User` entity with `featureConfig[]` and `widgetConfig[]` from day one
 - `apps/api/Dockerfile` and `apps/web/Dockerfile` (multi-stage builds)
@@ -170,20 +171,66 @@ to DB and restored on every login). `EnvironmentService` as typed gateway to env
 
 ---
 
-## 🔜 v0.8.2 - OAuth (Google)
-- Google Sign-In integration
-- Account linking — same email across providers resolves to one user
-- Extendable provider pattern for future additions
+## ✅ v0.8.2 - Google OAuth + Email Templates
+**Released**: May 2026
 
-## 📅 v0.8.3 - User Settings & Resource Association
-- Learning resources associated to the authenticated user (data isolation per user)
-- `GET /api/v1/preferences/features` and `PATCH` — feature config management
-- `GET /api/v1/preferences/widgets` and `PATCH` — widget config management
-- `/settings/modules` and `/settings/dashboard` settings pages
+Google Sign-In via server-side OAuth redirect. Account linking — same email
+across providers resolves to one user via the `Identity` entity. Extendable
+provider pattern for future additions. Handlebars email templates replacing
+raw strings, with Ethereal fallback for local development.
 
 ---
 
-## 📅 v0.9.x - Learning Structure & Capture
+## ✅ v0.8.3 - Settings UI
+**Released**: May 2026
+
+Full settings panel accessible from `/settings`. Nine sections covering account,
+workspace, security, and data management. Feature modules toggle with persistence
+to `featureConfig`. Active sessions list with device/IP info and individual revoke.
+Danger zone stubs (reset preferences, delete sessions, delete account). Preferences
+page (appearance, language, timezone). Session entity extended with `userAgent`
+and `ipAddress`.
+
+See ADR-0020 (Magic Link, Identity, Session architecture).
+
+---
+
+## 🔜 v0.8.x - Polish & Stability
+
+Minor releases addressing visual quality, UX consistency, and deferred
+functionality from the v0.8 cycle. No new bounded contexts.
+
+### v0.8.4 - Visual Polish
+- `StatusBadge` standalone component extracted to `shared/ui` — single source
+  of truth for energy, difficulty, status, and focus pills
+- Visual differentiation between energy and difficulty indicators (shape-based)
+- Settings → Modules redesigned as card grid with version badges and future
+  module previews communicating the roadmap inline
+- Dark mode toggle removed from header (appearance now lives in Settings → Preferences)
+- My Account: Resource Library shown as always-active alongside user-enabled modules
+
+### v0.8.5 - Danger Zone + Session Fix
+- Danger Zone functional: reset preferences, delete all sessions except current
+- Sign-out flow wired to session revoke endpoint — sessions no longer persist
+  as active in DB after sign-out
+- `delete-account` use case deferred (pending cascade definition with future entities)
+
+### v0.8.6 - Pagination
+- Offset-based pagination on the learning resource listing endpoint
+- Angular UI with page navigation and "Showing X–Y of Z" indicator
+- All active filters preserved across page changes
+
+### v0.8.7 - Preferences Persistence
+- Language, timezone, start of week, reduce motion, and compact mode persisted
+  to the `User` entity (new columns via migration)
+- `PATCH /preferences/appearance` endpoint
+- Preferences page fully wired — settings survive page reload and new sessions
+
+---
+
+## 📅 v0.9.x - Learning Structure
+
+> Currently in research and design phase. Scope may be refined before implementation begins.
 
 ### v0.9.0 - Learning Paths + Knowledge Graph
 - `LearningPath` domain entity — ordered sequence of resource nodes with
@@ -229,18 +276,16 @@ to DB and restored on every login). `EnvironmentService` as typed gateway to env
 
 ---
 
-## 📅 v0.11.x - User Profile & Settings
-
-- Profile page: display name, avatar, email
-- Preferences: default energy level, preferred mental states
-- Account settings: connected providers, danger zone (delete account)
-- MFA (TOTP-based, authenticator app) — deferred from auth to here
-  as it is rarely used in personal tools and adds setup complexity
+## 📅 v0.11.x - Profile & Advanced Auth
+- Profile editing: display name, avatar upload
+- MFA (TOTP-based, authenticator app)
+- Connected providers page showing linked identities dynamically
+- Login history (last 30 days of sign-in attempts)
+- Delete account fully implemented (cascade across all entities)
 
 ---
 
 ## 📅 v0.12.0 - Mobile (Capacitor)
-
 - Capacitor build wrapping `apps/web` for iOS and Android
 - Native push notifications for Pomodoro timer (FCM + APNs)
 - Local notifications, haptic feedback, secure token storage
@@ -253,7 +298,6 @@ to DB and restored on every login). `EnvironmentService` as typed gateway to env
 ---
 
 ## 📅 v0.13.0 - Desktop (Tauri)
-
 - Tauri desktop app wrapping `apps/web` (macOS, Windows, Linux)
 - System tray: session status, quick "Start Focus Session" action
 - OS-level Pomodoro notifications at session end
@@ -265,9 +309,7 @@ to DB and restored on every login). `EnvironmentService` as typed gateway to env
 ---
 
 ## 📅 v1.0.0 - MVP
-
 **Goal**: Stable, complete, and in daily use across all surfaces.
-
 - API documentation (Swagger / OpenAPI)
 - CI/CD pipeline (GitHub Actions) — test, build, and publish on tag
 - Docker images published to GHCR (`ghcr.io/thiagodelgado-d/eap-*`)
@@ -281,4 +323,4 @@ to DB and restored on every login). `EnvironmentService` as typed gateway to env
 > are discovered. Each version is intentionally scoped to deliver one major
 > capability at a time.
 >
-> Architecture decisions are documented in [ADRs](https://github.com/ThiagoDelgado-D/EAP-Ecosystem/tree/main/docs/adr).
+> Architecture decisions are documented in [[ADRs](https://github.com/ThiagoDelgado-D/EAP-Ecosystem/tree/main/docs/adr)](https://github.com/ThiagoDelgado-D/EAP-Ecosystem/tree/main/docs/adr).
