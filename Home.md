@@ -1,5 +1,6 @@
 ## Pages
 
+## Pages
 - [Roadmap](Roadmap) — versioned plan and upcoming features
 - [v0.1.0 - Foundation](v0.1.0-Foundation) — what was built and key decisions
 - [v0.2.0 - API Foundation](v0.2.0-API-Foundation) — what was built and key decisions
@@ -15,7 +16,10 @@
 - [v0.7.5 - Mental State Toggle](v0.7.5-Mental-State-Toggle) — what was built and key decisions
 - [v0.8.1 - Authentication & Onboarding](v0.8.1---Authentication-&-Onboarding) — what was built and key decisions
 - [v0.8.2 - Google OAuth & Email](https://github.com/ThiagoDelgado-D/EAP-Ecosystem/wiki/v0.8.2-Google-OAuth-&-Email) — what was built and key decisions
-- [v0.8.3 - User Settings & Preferences — preferences API, session management, SettingsLayout with 9 sections (6 functional, 3 stubs)](https://github.com/ThiagoDelgado-D/EAP-Ecosystem/wiki/v0.8.3-User-Settings-&-Preferences) - what was built and key decisions
+- [v0.8.3 - User Settings & Preferences](https://github.com/ThiagoDelgado-D/EAP-Ecosystem/wiki/v0.8.3-User-Settings-&-Preferences) — preferences API, session management, SettingsLayout with 9 sections (6 functional, 3 stubs)
+- [v0.8.4 - Settings Enhancement & Module Catalog](https://github.com/ThiagoDelgado-D/EAP-Ecosystem/wiki/v0.8.4-Settings-Enhancement-&-Module-Catalog) — FeatureModuleCatalog, 3-column modules grid, StatusBadge, drop ThemeService
+- [v0.8.5 - Danger Zone](https://github.com/ThiagoDelgado-D/EAP-Ecosystem/wiki/v0.8.5-Danger-Zone) — reset preferences endpoint, revoke sessions panel, full preferences test coverage
+- [v0.8.6 - Pagination, Filtering & Soft-match Search](https://github.com/ThiagoDelgado-D/EAP-Ecosystem/wiki/v0.8.6-Pagination-Filtering-&-Soft-match-Search) — server-side pagination, multi-filter, pg_trgm GIN index, suggestions on empty search
 - [Contributing](Contributing) — how this project is managed day to day
 
 ## External Links
