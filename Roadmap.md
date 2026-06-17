@@ -194,37 +194,37 @@ and `ipAddress`.
 See ADR-0020 (Magic Link, Identity, Session architecture).
 
 ---
+## ✅ v0.8.4 - Settings Enhancement & Module Catalog
+**Released**: May 13, 2026
 
-## 🔜 v0.8.x - Polish & Stability
+`FeatureModuleCatalog` introduced as the single source of truth for module metadata (key, label, description, accent color). Modules settings page rewritten as a three-column card grid with per-module accent toggles; always-on modules render without a toggle. `StatusBadgeComponent` and `ModuleLabelPipe` extracted as standalone reusables. Interactive `EnumBadge` restored in resource detail view. `ThemeService` and dark mode toggle removed from the shell layout.
 
-Minor releases addressing visual quality, UX consistency, and deferred
-functionality from the v0.8 cycle. No new bounded contexts.
+[→ Release Notes](https://github.com/ThiagoDelgado-D/EAP-Ecosystem/releases/tag/v0.8.4) · [→ Details](https://github.com/ThiagoDelgado-D/EAP-Ecosystem/wiki/v0.8.4-Settings-Enhancement-&-Module-Catalog)
 
-### v0.8.4 - Visual Polish
-- `StatusBadge` standalone component extracted to `shared/ui` — single source
-  of truth for energy, difficulty, status, and focus pills
-- Visual differentiation between energy and difficulty indicators (shape-based)
-- Settings → Modules redesigned as card grid with version badges and future
-  module previews communicating the roadmap inline
-- Dark mode toggle removed from header (appearance now lives in Settings → Preferences)
-- My Account: Resource Library shown as always-active alongside user-enabled modules
+---
 
-### v0.8.5 - Danger Zone + Session Fix
-- Danger Zone functional: reset preferences, delete all sessions except current
-- Sign-out flow wired to session revoke endpoint — sessions no longer persist
-  as active in DB after sign-out
-- `delete-account` use case deferred (pending cascade definition with future entities)
+## ✅ v0.8.5 - Danger Zone
+**Released**: May 13, 2026
 
-### v0.8.6 - Pagination
-- Offset-based pagination on the learning resource listing endpoint
-- Angular UI with page navigation and "Showing X–Y of Z" indicator
-- All active filters preserved across page changes
+Danger Zone panel added to Settings. `resetPreferences` use case + `POST /preferences/reset` endpoint let users restore all preferences to defaults without direct DB access. "Revoke all other sessions" wired to the existing `DELETE /auth/sessions` endpoint. Full unit-test coverage for all preferences use cases including concurrent-write branch paths.
 
-### v0.8.7 - Preferences Persistence
-- Language, timezone, start of week, reduce motion, and compact mode persisted
-  to the `User` entity (new columns via migration)
-- `PATCH /preferences/appearance` endpoint
-- Preferences page fully wired — settings survive page reload and new sessions
+[→ Release Notes](https://github.com/ThiagoDelgado-D/EAP-Ecosystem/releases/tag/v0.8.5) · [→ Details](https://github.com/ThiagoDelgado-D/EAP-Ecosystem/wiki/v0.8.5-Danger-Zone)
+
+---
+
+## ✅ v0.8.6 - Pagination, Filtering & Soft-match Search
+**Released**: June 15, 2026
+
+`GET /learning-resources` unified with server-side filtering (type, topic, status, difficulty, energy level) and offset-based pagination. `findWithFiltersAndCount` implemented via TypeORM QueryBuilder with a stable `createdAt DESC, id ASC` sort. Angular client rewritten around a query-key cache; `PaginatorComponent` added; full filter and page state persisted to `sessionStorage` for back-navigation. `pg_trgm` extension + GIN index on `learning_resources.title` enable fuzzy search — empty-result searches surface similar resources via `GET /learning-resources/suggestions`.
+
+[→ Release Notes](https://github.com/ThiagoDelgado-D/EAP-Ecosystem/releases/tag/v0.8.6) · [→ Details](https://github.com/ThiagoDelgado-D/EAP-Ecosystem/wiki/v0.8.6-Pagination-Filtering-&-Soft-match-Search)
+
+---
+
+## 🚧 v0.8.7 - Appearance Preferences Persistence
+**In progress**
+
+`UserAppearancePreferences` added to the `User` domain entity. Migration adds appearance columns to the DB. `getAppearance` / `updateAppearance` use cases with full unit-test coverage. `GET /PATCH /preferences/appearance` endpoints complete. Frontend wiring of the Preferences → Appearance section pending.
 
 ---
 
