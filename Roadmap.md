@@ -221,10 +221,12 @@ Danger Zone panel added to Settings. `resetPreferences` use case + `POST /prefer
 
 ---
 
-## 🚧 v0.8.7 - Appearance Preferences Persistence
-**In progress**
+## ✅ v0.8.7 - Appearance Preferences Persistence
+**Released**: June 17, 2026
 
-`UserAppearancePreferences` added to the `User` domain entity. Migration adds appearance columns to the DB. `getAppearance` / `updateAppearance` use cases with full unit-test coverage. `GET /PATCH /preferences/appearance` endpoints complete. Frontend wiring of the Preferences → Appearance section pending.
+`UserAppearancePreferences` added to the `User` domain entity — timezone (IANA), date format, time format, language, and density. TypeORM migration, `getAppearance` / `updateAppearance` use cases with full unit-test coverage, and `GET/PATCH /preferences/appearance` endpoints. Frontend wires the Preferences → Appearance panel end-to-end with loading states, optimistic save, and a `SearchableSelectComponent` powering the timezone picker. Dashboard Widgets section redesigned with Active / Inactive split, per-widget accent toggles, and ↑/↓ accessible reorder controls. ADR-0021 added defining the Learning Paths domain model for v0.9.0.
+
+[→ Release Notes](https://github.com/ThiagoDelgado-D/EAP-Ecosystem/releases/tag/v0.8.7) · [→ Details](https://github.com/ThiagoDelgado-D/EAP-Ecosystem/wiki/v0.8.7-Appearance-Preferences-Persistence)
 
 ---
 
