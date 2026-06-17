@@ -20,6 +20,7 @@
 - [v0.8.4 - Settings Enhancement & Module Catalog](https://github.com/ThiagoDelgado-D/EAP-Ecosystem/wiki/v0.8.4-Settings-Enhancement-&-Module-Catalog) — FeatureModuleCatalog, 3-column modules grid, StatusBadge, drop ThemeService
 - [v0.8.5 - Danger Zone](https://github.com/ThiagoDelgado-D/EAP-Ecosystem/wiki/v0.8.5-Danger-Zone) — reset preferences endpoint, revoke sessions panel, full preferences test coverage
 - [v0.8.6 - Pagination, Filtering & Soft-match Search](https://github.com/ThiagoDelgado-D/EAP-Ecosystem/wiki/v0.8.6-Pagination-Filtering-&-Soft-match-Search) — server-side pagination, multi-filter, pg_trgm GIN index, suggestions on empty search
+- [v0.8.7 — Appearance Preferences Persistence](v0.8.7): Appearance panel persisted end-to-end (timezone, date/time format, language, density); SearchableSelectComponent; Dashboard Widgets redesign; ADR-0021 (Learning Paths)
 - [Contributing](Contributing) — how this project is managed day to day
 
 ## External Links
