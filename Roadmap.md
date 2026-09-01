@@ -247,77 +247,75 @@ Danger Zone panel added to Settings. `resetPreferences` use case + `POST /prefer
 - Progressive PWA enhancement begins (`@angular/pwa`, Service Worker, manifest)
 - See ADR-0014 (Knowledge Graph), ADR-0016 (mobile/PWA)
 
-### v0.9.5 - Pomodoro, Sessions & Browser Extension
-- Deep Work screen (Rize-style) — full-screen minimal timer with active
-  resource context, focus level indicator, and flow velocity
+---
+
+## 📅 v0.9.5 - Pomodoro & Session History
+*(trimmed scope — see note below)*
+- Simple, centered Pomodoro timer tied to the active resource
 - Every completed Pomodoro automatically creates a `LearningSession`
   (`resourceId`, `learningPathNodeId`, `startedAt`, `completedAt`, `durationMinutes`)
-- Focus Pulse and Architect's Pulse widgets wired to real session data
-- Streak tracking and total focus hours
-- WebSocket Gateway introduced for cross-device session sync (see ADR-0013)
-- Browser extension — thin client calling the existing `/preview` endpoint;
-  popup for quick-save with topic selection
+- Session history view alongside the timer — time invested per resource,
+  across sessions and breaks
+
+> Deep Work full-screen mode, focus/flow indicators, streak tracking, and
+> cross-device sync are split out to Post-MVP (see below). The value here is
+> simplicity and perspective on time invested, not visual sophistication.
 
 ---
 
-## 📅 v0.10.x - Intelligence
-
-### v0.10.0 - Spaced Repetition + Recommendations
-- SRS scheduling — rule-based review intervals per resource based on
-  difficulty and time since completion (no ML required initially)
-- Recommendation engine — scoring algorithm using energy level, mental state,
+## 📅 v0.10.0 - Basic Recommendations
+*(trimmed scope — see note below)*
+- Recommendation engine — scoring using energy level, mental state,
   `lastViewed`, session history, and path progress
-- `GET /recommendations` endpoint with user context
-- Ideal Match widget wired to real recommendation endpoint
-- Feedback loop — mark recommendation as useful / not useful
+- `GET /recommendations` endpoint with user context, surfacing 2-3
+  suggestions to choose from
+- Ideal Match widget wired to the real recommendation endpoint
 
-### v0.10.5 - Ecosystem Integrations & Export
-- Additional roadmap import sources (The Odin Project, AWS Skill Builder)
-- Export: full resource catalog as CSV / JSON / Markdown
-- Shareable Learning Path URLs (public read-only view)
-
----
-
-## 📅 v0.11.x - Profile & Advanced Auth
-- Profile editing: display name, avatar upload
-- MFA (TOTP-based, authenticator app)
-- Connected providers page showing linked identities dynamically
-- Login history (last 30 days of sign-in attempts)
-- Delete account fully implemented (cascade across all entities)
+> Spaced Repetition (SRS) is split out to Post-MVP — a rule-based
+> recommendation is enough to validate the loop before layering scheduling
+> on top of it.
 
 ---
 
-## 📅 v0.12.0 - Mobile (Capacitor)
-- Capacitor build wrapping `apps/web` for iOS and Android
-- Native push notifications for Pomodoro timer (FCM + APNs)
-- Local notifications, haptic feedback, secure token storage
-- Offline support via local SQLite mirror + sync queue
-- Mobile-optimized layouts (bottom tab navigation, 44px touch targets)
-- Note: PWA progressive enhancement from v0.9.x ensures layouts are
-  already mobile-friendly before this version
-- See ADR-0016
-
----
-
-## 📅 v0.13.0 - Desktop (Tauri)
-- Tauri desktop app wrapping `apps/web` (macOS, Windows, Linux)
-- System tray: session status, quick "Start Focus Session" action
-- OS-level Pomodoro notifications at session end
-- Global keyboard shortcut (`Ctrl+Shift+F`) to open the focus window
-- Offline SQLite via `tauri-plugin-sql`
-- Distribution: `.dmg`, `.msi`, `.AppImage` via GitHub Releases
-- See ADR-0017
-
----
-
-## 📅 v1.0.0 - MVP
-**Goal**: Stable, complete, and in daily use across all surfaces.
+## 📅 v1.0.0 - MVP Release
+**Goal**: The core study loop — pending → state → suggestion → focused
+session — complete and usable day-to-day.
 - API documentation (Swagger / OpenAPI)
 - CI/CD pipeline (GitHub Actions) — test, build, and publish on tag
 - Docker images published to GHCR (`ghcr.io/thiagodelgado-d/eap-*`)
 - `docker-compose.self-hosted.yml` for production self-hosting
 - Performance audit and lighthouse targets met
 - CHANGELOG finalized, contribution guide updated
+
+---
+
+## 📅 Post-MVP
+Backlog — valuable, not blocking the MVP. Order is flexible and gets
+prioritized by impact/complexity as it comes up, not fixed in advance.
+
+- **Deep Work mode & session polish** — full-screen minimal timer
+  (Rize-style), focus level indicator, flow velocity, streak tracking, total
+  focus hours, Focus Pulse / Architect's Pulse widgets wired to real session
+  data *(split from v0.9.5)*
+- **Cross-device session sync** — WebSocket Gateway *(split from v0.9.5;
+  real-time already deferred per ADR-0013)*
+- **Browser extension** — thin client calling the existing `/preview`
+  endpoint; popup for quick-save with topic selection *(split from v0.9.5)*
+- **Spaced Repetition (SRS)** — rule-based review intervals per resource by
+  difficulty and time since completion; feedback loop marking
+  recommendations useful / not useful *(split from v0.10.0)*
+- **Ecosystem Integrations & Export** — additional roadmap import sources
+  (The Odin Project, AWS Skill Builder), export as CSV/JSON/Markdown,
+  shareable Learning Path URLs *(formerly v0.10.5)*
+- **Advanced Auth & Profile** — profile editing (display name, avatar), MFA
+  (TOTP), connected providers page, login history, full account-deletion
+  cascade *(formerly v0.11.x)*. Not scheduled — triggered by real need (e.g.
+  multiple active users, a client/freelance requirement), done as one
+  coherent pass when it happens, not piecemeal.
+- **Mobile (Capacitor)** — iOS/Android build, native push notifications,
+  offline SQLite mirror + sync queue *(formerly v0.12.0)*. See ADR-0016.
+- **Desktop (Tauri)** — macOS/Windows/Linux build, system tray, OS-level
+  notifications, offline SQLite *(formerly v0.13.0)*. See ADR-0017.
 
 ---
 
