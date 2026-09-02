@@ -230,22 +230,27 @@ Danger Zone panel added to Settings. `resetPreferences` use case + `POST /prefer
 
 ---
 
-## 📅 v0.9.x - Learning Structure
+## ✅ v0.9.0 - Learning Paths + Knowledge Graph
+**Released**: September 2, 2026
+*(trimmed scope — see note below)*
 
-> Currently in research and design phase. Scope may be refined before implementation begins.
+`LearningPath` entity in sequential or graph mode, with nodes that link to an
+existing `LearningResource` or stand alone as a lightweight stub, each with
+independent progress (pending / in progress / done) and a position for graph
+layout. Directed `LearningPathEdge`s connect nodes. Sequential mode is a
+drag-to-reorder rail with status chips; graph mode is an interactive canvas —
+`d3-force` auto-layout, pan/zoom, drag-to-reposition, and creating/deleting
+edges directly on the canvas. Create wizard, path list (progress/done/linked/stub
+counts), detail view, and a node detail / promote-stub panel round it out.
 
-### v0.9.0 - Learning Paths + Knowledge Graph
-- `LearningPath` domain entity — ordered sequence of resource nodes with
-  phases, milestones, and progress tracking
-- `ResourceRelationship` domain entity — typed directed edges between
-  resources (`PREREQUISITE`, `BUILDS_ON`, `RELATED`, `ALTERNATIVE`)
-- Atlas View — D3.js force-directed graph visualization of the knowledge graph
-- Multiple path views: Linear (sequential), Kanban (Pending → In Progress → Mastered)
-- Granular progress tracking per resource (percentage, not just status)
-- Full-text search via PostgreSQL `tsvector` across titles and notes
-- roadmap.sh import — fetch a public roadmap JSON and generate a draft Learning Path
-- Progressive PWA enhancement begins (`@angular/pwa`, Service Worker, manifest)
-- See ADR-0014 (Knowledge Graph), ADR-0016 (mobile/PWA)
+> Cut from the original plan below: typed edges (`PREREQUISITE`/`BUILDS_ON`/etc. —
+> edges are untyped), a Kanban view, full-text search (`tsvector`), a working
+> roadmap.sh import (the source is tracked on the entity but nothing fetches or
+> parses a roadmap.sh JSON yet), milestones/phases, and the PWA groundwork. The
+> graph canvas also shipped on raw `d3-force`/`d3-zoom` instead of the
+> `@swimlane/ngx-graph` (Dagre) ADR-0021 documents — that ADR is now stale.
+
+[→ Details](https://github.com/ThiagoDelgado-D/EAP-Ecosystem/wiki/v0.9.0-Learning-Paths-and-Knowledge-Graph)
 
 ---
 
