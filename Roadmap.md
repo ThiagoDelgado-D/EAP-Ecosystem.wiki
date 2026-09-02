@@ -309,6 +309,16 @@ prioritized by impact/complexity as it comes up, not fixed in advance.
 - **Spaced Repetition (SRS)** — rule-based review intervals per resource by
   difficulty and time since completion; feedback loop marking
   recommendations useful / not useful *(split from v0.10.0)*
+- **Learning Path graph depth** — typed relationship edges
+  (`PREREQUISITE`/`BUILDS_ON`/`RELATED`/`ALTERNATIVE`, edges are untyped
+  today), a Kanban view (Pending → In Progress → Mastered), and
+  milestones/phases on a path *(split from v0.9.0)*
+- **Learning Path search & import** — full-text search (`tsvector`) across
+  path titles/notes, and a working roadmap.sh JSON import — `PathSource.ROADMAP_SH`
+  is already tracked on the entity, but nothing fetches or parses one yet
+  *(split from v0.9.0)*
+- **Progressive PWA enhancement** — `@angular/pwa`, Service Worker, manifest
+  *(split from v0.9.0)*
 - **Ecosystem Integrations & Export** — additional roadmap import sources
   (The Odin Project, AWS Skill Builder), export as CSV/JSON/Markdown,
   shareable Learning Path URLs *(formerly v0.10.5)*
