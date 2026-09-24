@@ -22,6 +22,7 @@
 - [v0.8.6 - Pagination, Filtering & Soft-match Search](https://github.com/ThiagoDelgado-D/EAP-Ecosystem/wiki/v0.8.6-Pagination-Filtering-&-Soft-match-Search) — server-side pagination, multi-filter, pg_trgm GIN index, suggestions on empty search
 - [v0.8.7 — Appearance Preferences Persistence](https://github.com/ThiagoDelgado-D/EAP-Ecosystem/wiki/v0.8.7-Appearance-Preferences-Persistence): Appearance panel persisted end-to-end (timezone, date/time format, language, density); SearchableSelectComponent; Dashboard Widgets redesign; ADR-0021 (Learning Paths)
 - [v0.9.0 — Learning Paths + Knowledge Graph](https://github.com/ThiagoDelgado-D/EAP-Ecosystem/wiki/v0.9.0-Learning-Paths-and-Knowledge-Graph): Sequential and graph-mode Learning Paths, stub nodes, drag-to-reposition + edge create/delete on an interactive `d3-force` canvas
+- [v0.9.5 — Pomodoro Focus Sessions & Weekly Summary](https://github.com/ThiagoDelgado-D/EAP-Ecosystem/wiki/v0.9.5-Pomodoro-Focus-Sessions-and-Weekly-Summary): server-authoritative session/break lifecycle, full/mini/zen views, suggestion engine, weekly summary with day-by-day log
 - [Contributing](Contributing) — how this project is managed day to day
 
 ## External Links

@@ -254,28 +254,44 @@ counts), detail view, and a node detail / promote-stub panel round it out.
 
 ---
 
-## 📅 v0.9.5 - Pomodoro & Session History
-*(trimmed scope — see note below)*
-- Simple, centered Pomodoro timer tied to the active resource
-- Every completed Pomodoro automatically creates a `LearningSession`
-  (`resourceId`, `learningPathNodeId`, `startedAt`, `completedAt`, `durationMinutes`)
-- Session history view alongside the timer — time invested per resource,
-  across sessions and breaks
+## ✅ v0.9.5 - Pomodoro Focus Sessions & Weekly Summary
+**Released**: September 24, 2026
+*(scope grew well past the plan below — see note)*
 
-> Deep Work full-screen mode, focus/flow indicators, streak tracking, and
-> cross-device sync are split out to Post-MVP (see below). The value here is
-> simplicity and perspective on time invested, not visual sophistication.
+A server-authoritative Pomodoro system: `Session` + `Segment` entities so
+switching material mid-session never stops the clock, `Break` as a
+first-class persisted entity (extend/end independently of the session),
+full/mini/zen view parity, a cross-context suggestion engine reading
+Learning Path progress, a Today panel with a same-day timeline, and a
+weekly summary with a day-by-day log computed at read time.
+
+> The plan below was the original, much smaller scope: a simple centered
+> timer, a `LearningSession` record per completed Pomodoro, and a session
+> history view. All of that shipped and then grew substantially — see
+> [Details](https://github.com/ThiagoDelgado-D/EAP-Ecosystem/wiki/v0.9.5-Pomodoro-Focus-Sessions-and-Weekly-Summary)
+> for the full story, including two lifecycle-honesty revisions and the
+> Start screen defaulting to free focus instead of a suggestion hero. Deep
+> Work full-screen-as-a-distinct-mode, streak tracking, and cross-device
+> sync stay split out to Post-MVP as originally planned.
+
+[→ Details](https://github.com/ThiagoDelgado-D/EAP-Ecosystem/wiki/v0.9.5-Pomodoro-Focus-Sessions-and-Weekly-Summary) · [→ Release Notes](https://github.com/ThiagoDelgado-D/EAP-Ecosystem/releases/tag/v0.9.5)
 
 ---
 
 ## 📅 v0.10.0 - Basic Recommendations
-*(trimmed scope — see note below)*
+*(scope note below)*
 - Recommendation engine — scoring using energy level, mental state,
   `lastViewed`, session history, and path progress
 - `GET /recommendations` endpoint with user context, surfacing 2-3
   suggestions to choose from
 - Ideal Match widget wired to the real recommendation endpoint
 
+> Also now absorbs two questions deferred from v0.9.5: where the Pomodoro
+> suggestion engine re-enters the Start flow now that it's opt-in rather
+> than the default, and chaining fluidity between sessions (planning ahead
+> and auto-advancing) — treated as one initiative rather than two, since
+> both are really "what should happen next" viewed from different angles.
+>
 > Spaced Repetition (SRS) is split out to Post-MVP — a rule-based
 > recommendation is enough to validate the loop before layering scheduling
 > on top of it.
