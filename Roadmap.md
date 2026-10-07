@@ -278,23 +278,27 @@ weekly summary with a day-by-day log computed at read time.
 
 ---
 
-## 📅 v0.10.0 - Basic Recommendations
-*(scope note below)*
-- Recommendation engine — scoring using energy level, mental state,
-  `lastViewed`, session history, and path progress
-- `GET /recommendations` endpoint with user context, surfacing 2-3
-  suggestions to choose from
-- Ideal Match widget wired to the real recommendation endpoint
+## ✅ v0.10.0 - Recommendation Engine & Product UX Rebuild
+**Released**: October 7, 2026
+*(scope grew past the plan below, and two items moved out — see note)*
 
-> Also now absorbs two questions deferred from v0.9.5: where the Pomodoro
-> suggestion engine re-enters the Start flow now that it's opt-in rather
-> than the default, and chaining fluidity between sessions (planning ahead
-> and auto-advancing) — treated as one initiative rather than two, since
-> both are really "what should happen next" viewed from different angles.
->
-> Spaced Repetition (SRS) is split out to Post-MVP — a rule-based
-> recommendation is enough to validate the loop before layering scheduling
-> on top of it.
+A rule-based Recommendation Engine that ranks resources and active Learning
+Path nodes against a persisted calibration (energy, available minutes,
+mental state) shared across the dashboard, the header and Pomodoro's Start.
+"Focus now" opens Start with the item attached, and "Not today" sets a
+candidate aside until midnight. Around it, the frontend was rebuilt onto
+one warm token system with light and dark themes, a global capture sheet
+and a Ctrl/⌘K command palette.
+
+> The original plan was the scoring engine, `GET /recommendations` with 2-3
+> choices, and Ideal Match on real data. All of that shipped. Two items
+> moved out instead: **session history** as a recommendation signal (only
+> Pomodoro's own suggestion reads it), and **chaining sessions with
+> auto-advance**, which belongs with ADR-0024 in Post-MVP. Where the
+> suggestion re-enters Start was resolved: a recommendation pre-fills Start
+> rather than replacing its free-focus default.
+
+[→ Details](https://github.com/ThiagoDelgado-D/EAP-Ecosystem/wiki/v0.10.0-Recommendation-Engine-and-Product-UX-Rebuild) · [→ Release Notes](https://github.com/ThiagoDelgado-D/EAP-Ecosystem/releases/tag/v0.10.0)
 
 ---
 
@@ -318,6 +322,16 @@ prioritized by impact/complexity as it comes up, not fixed in advance.
   (Rize-style), focus level indicator, flow velocity, streak tracking, total
   focus hours, Focus Pulse / Architect's Pulse widgets wired to real session
   data *(split from v0.9.5)*
+- **Marcos (lenses)** — curated, opinionated ways to look at study data:
+  objects + a rule + a limit, ending in a concrete action. The
+  recommendation card is the first one; others (rotation, close what's
+  open, what you keep postponing) would each answer one reading of the
+  questions v0.10.0 left open: should session history push toward momentum
+  or rotation, and what should repeatedly dismissing the same candidate
+  mean — insist on it, or let it go? *(questions from v0.10.0)*
+- **Session chaining & auto-advance** — planning a chain of sessions ahead
+  and advancing through it automatically, designed with ADR-0024's cycle
+  awareness *(split from v0.10.0)*
 - **Cross-device session sync** — WebSocket Gateway *(split from v0.9.5;
   real-time already deferred per ADR-0013)*
 - **Browser extension** — thin client calling the existing `/preview`
