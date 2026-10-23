@@ -354,7 +354,8 @@ prioritized by impact/complexity as it comes up, not fixed in advance.
   shareable Learning Path URLs *(formerly v0.10.5)*
 - **Advanced Auth & Profile** — profile editing (display name, avatar), MFA
   (TOTP), connected providers page, login history, full account-deletion
-  cascade *(formerly v0.11.x)*. Not scheduled — triggered by real need (e.g.
+  cascade, refresh token reuse detection *(deferred by ADR-0020, revision
+  2026-10-23)* *(formerly v0.11.x)*. Not scheduled — triggered by real need (e.g.
   multiple active users, a client/freelance requirement), done as one
   coherent pass when it happens, not piecemeal.
 - **Mobile (Capacitor)** — iOS/Android build, native push notifications,
