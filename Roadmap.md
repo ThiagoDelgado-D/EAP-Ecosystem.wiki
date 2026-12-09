@@ -302,15 +302,46 @@ and a Ctrl/⌘K command palette.
 
 ---
 
-## 📅 v1.0.0 - MVP Release
-**Goal**: The core study loop — pending → state → suggestion → focused
-session — complete and usable day-to-day.
-- API documentation (Swagger / OpenAPI)
-- CI/CD pipeline (GitHub Actions) — test, build, and publish on tag
-- Docker images published to GHCR (`ghcr.io/thiagodelgado-d/eap-*`)
-- `docker-compose.self-hosted.yml` for production self-hosting
-- Performance audit and lighthouse targets met
-- CHANGELOG finalized, contribution guide updated
+## ✅ v0.11.0 - Cauce, Capabilities & Desktop Groundwork
+**Released**: December 9, 2026
+*(not a planned version — cut once v1.0.0 became the desktop app; see note)*
+
+The product became Cauce, with EAP kept as the technical name. Topics
+became each learner's own, modules resolve into capabilities that decide
+what every screen shows, and onboarding composes a first setup from what
+the learner wants. Errors became one contract from the API to the web
+client, the API gained rate limiting, and Pomodoro's break flow got
+tighter. The last part is groundwork for the desktop app: its decisions and
+an encrypted SQLite engine the API can already run on.
+
+> This work was merged toward v1.0.0. When v1.0.0 turned from a
+> self-hosted release into a desktop app, what was already on `main` no
+> longer fit its story, so it shipped on its own. The desktop pieces here
+> are API-only; nothing is installable yet.
+
+[→ Details](https://github.com/ThiagoDelgado-D/EAP-Ecosystem/wiki/v0.11.0-Cauce-Capabilities-and-Desktop-Groundwork) · [→ Release Notes](https://github.com/ThiagoDelgado-D/EAP-Ecosystem/releases/tag/v0.11.0)
+
+---
+
+## 📅 v1.0.0 - Desktop App
+**Goal**: Cauce as a desktop app for Windows and Linux: local encrypted
+data, no account or server needed, and updates in place.
+**Target**: December 31, 2026
+- Encrypted SQLite engine (ADR-0034) — started in v0.11.0
+- Local access mode (ADR-0020): one local profile with no sign-in, the
+  database key in the OS keystore, a recovery key, and encrypted backups
+  that can be restored on a new computer
+- Desktop shell (ADR-0018): an Electron app that starts the API, serves the
+  web client and runs pending migrations before its window opens
+- Distribution: a per-user Windows installer and an AppImage, published
+  from a tag to GitHub Releases, with in-place updates that roll back on a
+  failed migration
+- The security fixes that apply to the desktop app
+- Pomodoro polish found while using it day to day
+
+> Changed from the earlier plan: v1.0.0 used to be a self-hosted release
+> (Docker images on GHCR, a production Compose file, API documentation and
+> a performance audit). A hosted deployment now comes after v1.0.0.
 
 ---
 

@@ -1,5 +1,6 @@
 ## Pages
 - [Roadmap](Roadmap) — versioned plan and upcoming features
+- [v0.11.0 — Cauce, Capabilities & Desktop Groundwork](https://github.com/ThiagoDelgado-D/EAP-Ecosystem/wiki/v0.11.0-Cauce-Capabilities-and-Desktop-Groundwork): the Cauce name, learner-owned topics, capabilities and the onboarding intake, one error contract, rate limiting, and the encrypted SQLite engine for the desktop app
 - [v0.10.0 — Recommendation Engine & Product UX Rebuild](https://github.com/ThiagoDelgado-D/EAP-Ecosystem/wiki/v0.10.0-Recommendation-Engine-and-Product-UX-Rebuild): calibration-driven recommendations shared with Pomodoro's Start, "Focus now" / "Not today", app-wide visual rebuild, command palette
 - [v0.9.5 — Pomodoro Focus Sessions & Weekly Summary](https://github.com/ThiagoDelgado-D/EAP-Ecosystem/wiki/v0.9.5-Pomodoro-Focus-Sessions-and-Weekly-Summary): server-authoritative session/break lifecycle, full/mini/zen views, suggestion engine, weekly summary with day-by-day log
 - [v0.9.0 — Learning Paths + Knowledge Graph](https://github.com/ThiagoDelgado-D/EAP-Ecosystem/wiki/v0.9.0-Learning-Paths-and-Knowledge-Graph): Sequential and graph-mode Learning Paths, stub nodes, drag-to-reposition + edge create/delete on an interactive `d3-force` canvas
