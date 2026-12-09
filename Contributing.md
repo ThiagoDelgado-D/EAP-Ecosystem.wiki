@@ -58,16 +58,32 @@ Runs: type-check → lint → tests → build
 
 ## Release Process
 
-1. All planned work for the version is merged to `main`
-2. Update `CHANGELOG.md` with the new version entry
-3. Update `README.md` status table if needed
-4. Create and push the version tag:
+1. All planned work for the version is merged to `main`.
+2. `CHANGELOG.md`: rename `[Unreleased]` to the version and date, open a
+   new empty `[Unreleased]` above it, and write the release's opening
+   paragraph. Every pull request adds its own line under `[Unreleased]`
+   as it merges, so this step never rebuilds a release from scratch.
+3. `README.md`: the version badge, the "Current Status" heading and the
+   status table.
+4. Tag and publish the GitHub Release from `main`:
 ```bash
-git tag v0.X.0
-git push origin v0.X.0
+gh release create v0.X.0 --target <full merge commit SHA> --title "v0.X.0 — <Theme>" --notes-file notes.md
 ```
-5. Create GitHub Release with release notes
-6. Update the corresponding Wiki version page
+   The notes are the version's `CHANGELOG.md` section with each paragraph
+   and each bullet joined onto one line: release pages render every
+   newline as a line break.
+5. Wiki:
+   - a version page (`v0.X.0-<Theme>`) with What was built, Key
+     decisions, Left open, Files changed and Related;
+   - its line at the top of [Home](Home);
+   - its `✅` section in the [Roadmap](Roadmap), and the next version's
+     section brought up to date.
+
+Each place tells the release for a different reader, so none of them is a
+copy of another. The CHANGELOG lists what changed. The release notes are
+that same list. The wiki page tells how the version's thinking moved and
+why. The Roadmap says what shipped against what was planned. The README
+says where the product stands today.
 
 ---
 
