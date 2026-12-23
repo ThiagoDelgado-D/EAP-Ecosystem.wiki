@@ -63,16 +63,20 @@ Runs: type-check → lint → tests → build
    new empty `[Unreleased]` above it, and write the release's opening
    paragraph. Every pull request adds its own line under `[Unreleased]`
    as it merges, so this step never rebuilds a release from scratch.
-3. `README.md`: the version badge, the "Current Status" heading and the
+3. `apps/web/src/app/core/whats-new/release-notes.ts`: the version's notes
+   for learners, a title and one to five short points in plain words. The
+   desktop app shows them once after it updates to that version, and a
+   version without an entry shows nothing.
+4. `README.md`: the version badge, the "Current Status" heading and the
    status table.
-4. Tag and publish the GitHub Release from `main`:
+5. Tag and publish the GitHub Release from `main`:
 ```bash
 gh release create v0.X.0 --target <full merge commit SHA> --title "v0.X.0 — <Theme>" --notes-file notes.md
 ```
    The notes are the version's `CHANGELOG.md` section with each paragraph
    and each bullet joined onto one line: release pages render every
    newline as a line break.
-5. Wiki:
+6. Wiki:
    - a version page (`v0.X.0-<Theme>`) with What was built, Key
      decisions, Left open, Files changed and Related;
    - its line at the top of [Home](Home);
@@ -81,9 +85,10 @@ gh release create v0.X.0 --target <full merge commit SHA> --title "v0.X.0 — <T
 
 Each place tells the release for a different reader, so none of them is a
 copy of another. The CHANGELOG lists what changed. The release notes are
-that same list. The wiki page tells how the version's thinking moved and
-why. The Roadmap says what shipped against what was planned. The README
-says where the product stands today.
+that same list. The notes in the app tell learners what they can do now.
+The wiki page tells how the version's thinking moved and why. The Roadmap
+says what shipped against what was planned. The README says where the
+product stands today.
 
 ---
 
